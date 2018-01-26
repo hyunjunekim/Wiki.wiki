@@ -1,0 +1,1 @@
+Linux Foundation 계정 요청
