@@ -22,5 +22,9 @@
 
 # SSH를 이용하여 Gerrit 설정 (해당 작업이 필요한 이유는 Gerrit은 HTTPS통신을 하기 때문)
 * ubuntu 기준
-아래 명령과 같이 ssh 키를 생성함.
+1. 아래 명령과 같이 ssh 키를 생성함.
+
 `ssh-keygen -t rsa -C "John Doe john.doe@example.com"`
+
+2. 
+
