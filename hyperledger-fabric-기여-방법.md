@@ -1,3 +1,5 @@
+=>http://hyperledger-fabric.readthedocs.io/en/release/CONTRIBUTING.html 해당 내용 대충 정리
+
 # 필요한 것들
 시작하기 앞서 다음과 같은 솔루션들을 개발하고자 하는 플랫폼에 설치돼 있어야 한다. (해당 프로젝트를 구동시키기 위한 준비물들)
 1. cURL 설치
