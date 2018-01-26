@@ -11,4 +11,11 @@
 
 1. [Linux Foundation ID website](https://identity.linuxfoundation.org/)로 이동
 2. "I need to create a Linux Foundation ID"를 클릭
-3. 
+3. 폼(form)을 채움
+4. 이메일 인증
+5. 이메일로 온 메일 내 url 을 클릭하면 다음과 같은 메세지를 볼 수 있음
+  "You have sucessfully validated your e-mail address."
+6. Sign in을 통해 Gerrit 접속
+7. Done. (해당 아이드로 Sign in)
+
+# SSH를 이용하여 Gerrit 설정 (해당 작업이 필요한 이유는 Gerrit은 HTTPS통신을 하기 때문)
