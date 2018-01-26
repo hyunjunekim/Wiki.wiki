@@ -26,5 +26,14 @@
 
 `ssh-keygen -t rsa -C "John Doe john.doe@example.com"`
 
-2. 
+1. 해당 파일에 위에서 생성한 키값을 복사 붙여넣기 
+
+`~/.ssh/id_rsa ~/.ssh/id_rsa.pub`
+
+1. 그리고 다음 명령으로 공개키 적용
+`ssh-add ~/.ssh/id_rsa`
+
+2. 해당 프로젝트 gerrit에 접속
+
+3. 
 
