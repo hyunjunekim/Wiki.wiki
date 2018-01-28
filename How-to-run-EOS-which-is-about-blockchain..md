@@ -20,6 +20,20 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 
 `sudo apt install autoconf`
 
-# 4. Install libtool
+# 4. libtool 설치
 
 `sudo apt install libtool`
+
+# 5. libsecp256k1 설치
+
+`git clone https://github.com/cryptonomex/secp256k1-zkp.git`
+
+`cd secp256k1-zkp`
+
+`./autogen.sh`
+
+`./configure`
+
+`make`
+
+`sudo make install`
