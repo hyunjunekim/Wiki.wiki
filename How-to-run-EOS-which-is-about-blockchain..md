@@ -43,3 +43,5 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 # 6. cmake 설치
 
 3.5.1이상 설치
+
+`sudo apt install cmake`
