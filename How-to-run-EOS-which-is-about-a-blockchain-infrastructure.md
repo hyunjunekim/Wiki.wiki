@@ -76,5 +76,7 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 `apt-get install clang-4.0 lldb-4.0 lld-4.0`
 
 아래와 같이 컴파일러 설정
-export CC=/usr/bin/clang-4.0
-export CXX=/usr/bin/clang++-4.0
+
+`export CC=/usr/bin/clang-4.0`
+
+`export CXX=/usr/bin/clang++-4.0`
