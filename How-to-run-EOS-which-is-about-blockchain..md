@@ -11,3 +11,15 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 `sudo ./b2 install`
 
 다음 명령으로 설치.
+
+# 2. git 설치
+
+`sudo apt install git`
+
+# 3. autoconf 설치
+
+`sudo apt install autoconf`
+
+# 4. Install libtool
+
+`sudo apt install libtool`
