@@ -70,3 +70,9 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 주의> 해당 작업은 조심해서 처리해야 함. ubuntu가 오작독 할 수 있음.
 
 `sudo nano /etc/apt/sources.list`
+
+아래 내용을 텍스트 끝애 추가 함.
+
+`deb http://apt.llvm.org/xenial/ llvm-toolchain-xenial-4.0 main`
+
+`deb-src http://apt.llvm.org/xenial/ llvm-toolchain-xenial-4.0 main`
