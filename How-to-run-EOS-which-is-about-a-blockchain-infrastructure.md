@@ -83,6 +83,8 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 
 # 9. EOS 설치
 
+* gcc update : https://gist.github.com/beci/2a2091f282042ed20cda
+
 `git clone https://github.com/eosio/eos --recursive`
 
 `cd eos`
