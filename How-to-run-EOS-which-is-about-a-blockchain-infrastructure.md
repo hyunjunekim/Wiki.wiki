@@ -81,7 +81,7 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 
 `export CXX=/usr/bin/clang++-4.0`
 
-# 9. EOS 설치
+# 9. EOS 빌드
 
 * gcc update : https://gist.github.com/beci/2a2091f282042ed20cda
 
