@@ -49,9 +49,9 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 * 만약 ubuntu 버전이 낮다면
 `sudo apt-get purge cmake`
 
-`wget https://cmake.org/files/v3.8/cmake-3.8.0-Linux-x86_64.tar.gz`
+`wget https://cmake.org/files/v3.8/cmake-3.8.1.tar.gz`
 
-`tar -xzvf cmake-$version.$build.tar.gz`
+`tar -xzvf cmake-3.8.1.tar.gz`
 
 `./bootstrap`
 
