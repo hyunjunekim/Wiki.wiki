@@ -62,3 +62,5 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 `cmake --version`
 
 # 7.  OpenSSL 라이브러리 설치
+
+`sudo apt install libssl-dev`
