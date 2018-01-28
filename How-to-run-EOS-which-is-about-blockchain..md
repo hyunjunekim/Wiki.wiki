@@ -4,6 +4,8 @@ EOS 프로젝트는 C++기반으로 구현돼있다.
 http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 그것을 unzip한 후, 해당 디렉토리로 들어가서
 
+`sudo apt-get install python-dev libxml2-dev libxslt-dev`
+
 `./bootstrap.sh`
 
 위 명령으로 빌드를 수행 함.
