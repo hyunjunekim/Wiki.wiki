@@ -101,7 +101,27 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 
 # 10. EOS 실행
 
+`cd ./program/eosiod`
 
+`./eosiod`
+
+* 만약 빨간색으로 에러가 발생시
+
+`cd ./program/eosiod/data-dir`
+
+`vi config.ini`
+
+위 설정 파일을 수정해야 한다.
+
+주석(#) 처리를 제거한 후 다음과 같이 수정
+
+`genesis-json /home/yourusername/eos/genesis.json`
+
+그리고
+
+`enable-stale-production = true`
+
+해당 부분도 수정한다.
 
 # 11. Ref.
 https://steemit.com/eos/@deaddy/first-install-and-run-of-eos-on-a-blank-ubuntu-16
