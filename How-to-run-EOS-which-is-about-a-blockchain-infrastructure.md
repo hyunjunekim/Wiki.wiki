@@ -80,3 +80,13 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 `export CC=/usr/bin/clang-4.0`
 
 `export CXX=/usr/bin/clang++-4.0`
+
+# 9. EOS 설치
+
+`git clone https://github.com/eosio/eos --recursive`
+
+`cd eos`
+
+`cmake .`
+
+`make`
