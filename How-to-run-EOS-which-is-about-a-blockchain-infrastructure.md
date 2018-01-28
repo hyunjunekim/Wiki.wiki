@@ -76,3 +76,7 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 `deb http://apt.llvm.org/xenial/ llvm-toolchain-xenial-4.0 main`
 
 `deb-src http://apt.llvm.org/xenial/ llvm-toolchain-xenial-4.0 main`
+
+그 후 apt update 를 수행 함.
+
+`sudo apt update`
