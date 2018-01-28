@@ -93,5 +93,11 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 
 `make`
 
+테스트
+
+`cd ./tests`
+
+`./chain_test`
+
 # 10. Ref.
 https://steemit.com/eos/@deaddy/first-install-and-run-of-eos-on-a-blank-ubuntu-16
