@@ -80,3 +80,11 @@ http://www.boost.org/ 에서 1.64버전을 다운받아 설치해야 함.
 그 후 apt update 를 수행 함.
 
 `sudo apt update`
+
+아래 커멘드를 이용하여 아카이브를 검색 함.
+
+`wget -O - http://apt.llvm.org/llvm-snapshot.gpg.key|sudo apt-key add -`
+
+그리고 다음과 같이 clang 4.0을 설치
+
+`apt-get install clang-4.0 lldb-4.0 lld-4.0`
