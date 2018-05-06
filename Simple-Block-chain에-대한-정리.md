@@ -60,8 +60,7 @@ var connectToPeers = (newPeers) => {
 initConnection 함수는 Message Handler, Error Handler 그리고 최근 생성한 block의 정보를
 받아오게 된다.
 
-`
-var initMessageHandler = (ws) => {
+`var initMessageHandler = (ws) => {
 
     ws.on('message', (data) => {
 
@@ -92,8 +91,7 @@ var initMessageHandler = (ws) => {
         }
 
     });
-};
-`
+};`
 
 위 코드가 노드간 메세지를 핸들링 하는 코드이다. 단순히 메세지는 총 3가지이다.
 
