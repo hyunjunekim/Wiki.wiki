@@ -54,8 +54,10 @@ var connectToPeers = (newPeers) => {
 };
 `
 
-각 피어간 통신을 위해 모든 소켓을 'open'한다.
+각 피어(노드)간 통신을 위해 모든 소켓을 'open'한다.(각 노드들끼리 거미줄 처럼 연결 함.)
+
 'initConnection'함수를 통해 각 노드들이 열어놓은 ws 서버에 접속하게 된다.
+
 initConnection 함수는 Message Handler, Error Handler 그리고 최근 생성한 block의 정보를
 받아오게 된다.
 
