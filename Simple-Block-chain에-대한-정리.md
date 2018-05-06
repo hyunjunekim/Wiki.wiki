@@ -162,7 +162,7 @@ block을 생성한다.
 Step 2. 'addBlock' : chain에 block을 추가하는 작업이다.
 
 block을 추가하기 위한 작업으로 해당 블록이 추가해도 되는지 valid 체크를 한다.
-해당 코드를 봤을 때 '합의' 개념은 미구현인 것으로 보여진다. 코드는 아래와 같다.
+해당 코드를 봤을 때 Proof of work(pow) 개념은 미구현인 것으로 보여진다. 코드는 아래와 같다.
 
 `var isValidNewBlock = (newBlock, previousBlock) => {
 
