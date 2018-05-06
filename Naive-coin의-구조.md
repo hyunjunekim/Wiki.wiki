@@ -2,12 +2,12 @@
 
 ## 1 컴포넌트
 
-HTTPServer
+HTTPServer : blockchain, operator, Node, Miner에 접근하기 위한 API 제공
 
-Node
+Node : peer들
 
-Blockchain
+Blockchain : 말그대로 blockchain
 
-Operator
+Operator : 지갑 관리해주는 컴포넌트
 
-Miner
+Miner : 새로운 block을 검증해주는 컴포넌트
