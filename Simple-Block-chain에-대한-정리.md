@@ -107,6 +107,10 @@ initConnection 함수는 Message Handler, Error Handler 그리고 최근 생성�
 
 QUERY_LATEST 메세지에 의한 요청
 
+## 2 initHttpServer 함수
+
+
+
 
  
 
