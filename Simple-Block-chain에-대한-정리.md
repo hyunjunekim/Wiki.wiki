@@ -31,8 +31,8 @@ body-parser : json데이터를 parsing 하기 위해 사용한다.
  우선 코드는 main.js가 전부이면 'node' runtiem에 의해 동작한다.
 
  ## 1 connectToPeers 함수
- Peer들간 쌍항향으로 통신을 이용한다. 이때 websocket을 이용함다.
- Peer란 여기서 node를 의마하는 것으로 보여진다.
+ 현재 열려있는 Peer(node)에 client로서 연결한다. 이때 websocket을 이용함다.
+ Peer란 여기서 node를 의미하는 것으로 보여진다.
 
 `
 var connectToPeers = (newPeers) => {
@@ -109,6 +109,15 @@ QUERY_LATEST 메세지에 의한 요청
 
 ## 2 initHttpServer 함수
 
+다음함수는 함수이름대로 http서버를 여는 함수이다. 총 4가지의 http Method를 제공한다.
+
+Get - /blocks : 현재 bloackchin들을 json으로 정보를 받아온다.
+
+Post - /mainBlock : 메세지를 포함한 새로운 block을 생성한다.
+
+Get - /peers : 현재 연결된 node들은 remote address, port 정보를 받아온다.
+
+Post - /addPeer : 현재 block chain 망에 새로운 노드를 추가한다.
 
 
 
