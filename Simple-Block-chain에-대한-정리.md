@@ -119,6 +119,28 @@ Get - /peers : 현재 연결된 node들은 remote address, port 정보를 받아
 
 Post - /addPeer : 현재 block chain 망에 새로운 노드를 추가한다.
 
+## 3. initP2PServer 함수
+
+노드를간 통신을 위한 websocket 서버를 연다.
+위의 connectToPeers 함수와의 차이점은 해당 함수는 'Server'로서의 역활이고
+connectToPeers는 'Client'로서의 역할이다.
+
+메세지처리나 에러처리는 'client'와 같다.
+
+`
+var initConnection = (ws) => {
+
+    sockets.push(ws);
+
+    initMessageHandler(ws);
+
+    initErrorHandler(ws);
+
+    write(ws, queryChainLengthMsg());
+
+};
+`
+
 
 
  
