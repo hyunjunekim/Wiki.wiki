@@ -153,8 +153,36 @@ Get - /blocks
 
 지금까지 생성한 block들의 정보를 가져옴. 해당 block의 정보는 'blockchain' 변수에 저장돼있음.
 
-Post - /mainBlock
+Post - /mainBlock : 새로운 블록을 생성을 요청하는 함수.
 
+Step 1. 'generateNextBlock'함수를 통해 새로운 블록을 생성한다.
+해당 함수에서 이전 블록의 hash값, 인덱스, 시간, 해당 block의 해쉬, 데이터를 이용하여
+block을 생성한다.
+
+Step 2. 'addBlock' : chain에 block을 추가하는 작업이다.
+
+block을 추가하기 위한 작업으로 해당 블록이 추가해도 되는지 valid 체크를 한다.
+해당 코드를 봤을 때 '합의' 개념은 미구현인 것으로 보여진다. 코드는 아래와 같다.
+
+`var isValidNewBlock = (newBlock, previousBlock) => {
+    if (previousBlock.index + 1 !== newBlock.index) {
+        console.log('invalid index');
+        return false;
+    } else if (previousBlock.hash !== newBlock.previousHash) {
+        console.log('invalid previoushash');
+        return false;
+    } else if (calculateHashForBlock(newBlock) !== newBlock.hash) {
+        console.log(typeof (newBlock.hash) + ' ' + typeof calculateHashForBlock(newBlock));
+        console.log('invalid hash: ' + calculateHashForBlock(newBlock) + ' ' + newBlock.hash);
+        return false;
+    }
+    return true;
+};`
+
+위 코드와 같이 valid체크는 index, 이전 hash체크, 해당 hash 체크가 전부이다. 하지만 메이저 block체인들은 해당 부분을 함께 체크해서 각 노드(peer)간의 합의를 통해 새로운 블록을 생성하는 것으로 보여진다. 그렇기 때문에 너무 바보같은 방법으로 보여진다.
+
+
+ 
 
  
 
