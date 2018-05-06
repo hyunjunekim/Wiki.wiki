@@ -194,6 +194,32 @@ block을 추가하기 위한 작업으로 해당 블록이 추가해도 되는�
 
 위 코드와 같이 valid체크는 index, 이전 hash체크, 해당 hash 체크가 전부이다. 하지만 메이저 block체인들은 해당 부분을 함께 체크해서 각 노드(peer)간의 합의를 통해 새로운 블록을 생성하는 것으로 보여진다. 그렇기 때문에 너무 바보같은 방법으로 보여진다.
 
+Step 3. 'broadcast' 모든 노드에 최근에 생성한 block에 대한 정보를 broadcast로 통지함.
+통보는 위에서 열어 놓은 websocket client를 통해서 node들에게 알려준다.
+
+그러면 각 노드(peer)들은 'RESPONSE_BLOCKCHAIN' 다음과 같은 메세지를 받게 된다. (handleBlockchainResponse 함수 참고)
+
+그후 각 노드들의 chain에 새로운 블록을 추가한다.
+
+함수 handleBlockchainResponse 내에 3가지 처리를 하게 된다.
+
+ 첫번째 : latestBlockHeld.hash === latestBlockReceived.previousHash
+
+ 정상적인 경우이다. 그냥 체인이 bloack을 추가한다.
+
+ 두번째 : receivedBlocks.length === 1
+ 첫번째 경우는 다르지만 받는 block은 한개인 경우. 이런경우는 sync가 안 맞아서 생기는 문제이다.
+ 그럴 경우 모든 peer들에게 모든 block 정보를 요청한다.
+
+ 세번째 : 'else' 두번째에 block 정보들을 모든 peer에 요청하고 받은 내용을 처리하는 부분이다.
+ 자신이 가지고 있는 block들과 요청한 block들을 매칭하여 갱신을 한다.
+
+ 'replaceChain' 함수를 통해 해당 작업을 수행한다. 너무 단순하다.-_-
+
+ 교체작업이 끝나면 마지막 block정보를 모든 노드들에게 broadcast 한다.
+
+
+이상으로 위 내용이 해당 코드의 전부이다.
 
  
 
