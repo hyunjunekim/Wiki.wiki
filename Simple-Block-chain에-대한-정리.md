@@ -35,7 +35,9 @@ body-parser : json데이터를 parsing 하기 위해 사용한다.
  Peer란 여기서 node를 의미하는 것으로 보여진다.
 
 `
+
 var connectToPeers = (newPeers) => {
+
     newPeers.forEach((peer) => {
 
         var ws = new WebSocket(peer);
@@ -50,6 +52,7 @@ var connectToPeers = (newPeers) => {
 
     });
 };
+
 `
 
 각 피어(노드)간 통신을 위해 모든 소켓을 'open'한다.(각 노드들끼리 거미줄 처럼 연결 함.)
