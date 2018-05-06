@@ -24,3 +24,5 @@ Miner : 새로운 block을 검증해주는 컴포넌트
 naivecoin함수를 호출함, 다음과 같은 arguments를 넘김 (host, port, peer들, 로그레벨, 이름)
 
 naivecoin(argv.host, argv.port, argv.peers, argv.logLevel, argv.name);
+
+함수 내부는 naivecoin/lib/naivecoin.js 내에 존재 함. 해당함수 내에서 blockchin, operator, miner, node, httpServer를 생성 함.
