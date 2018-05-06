@@ -149,7 +149,12 @@ var initConnection = (ws) => {
 
 글쓴이는 해당 함수를 분석하는 것이 본 코드의 핵심이라고 생각한다.
 
-Get - /blocks 
+Get - /blocks
+
+지금까지 생성한 block들의 정보를 가져옴. 해당 block의 정보는 'blockchain' 변수에 저장돼있음.
+
+Post - /mainBlock
+
 
  
 
