@@ -36,13 +36,21 @@ body-parser : json데이터를 parsing 하기 위해 사용한다.
 
 `
 var connectToPeers = (newPeers) => {
+
     newPeers.forEach((peer) => {
+
         var ws = new WebSocket(peer);
+
         ws.on('open', () => initConnection(ws));
+
         ws.on('error', () => {
+
             console.log('connection failed')
+
         });
+
     });
+
 };
 `
 
