@@ -143,7 +143,13 @@ var initConnection = (ws) => {
 };
 `
 
+## 4. HTTP 함수들 분석(/blocks, /mainBlock, /peers, /addPeer)
 
+위 총 4개함수를 이용해서 block chain망에서 데이터를 가져오고 쓸 수 있다.
+
+글쓴이는 해당 함수를 분석하는 것이 본 코드의 핵심이라고 생각한다.
+
+Get - /blocks 
 
  
 
