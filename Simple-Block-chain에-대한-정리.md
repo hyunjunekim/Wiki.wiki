@@ -30,7 +30,7 @@ body-parser : json데이터를 parsing 하기 위해 사용한다.
 
  우선 코드는 main.js가 전부이면 'node' runtiem에 의해 동작한다.
 
- 1. connectToPeers 함수
+ ## 1 connectToPeers 함수
  Peer들간 쌍항향으로 통신을 이용한다. 이때 websocket을 이용함다.
  Peer란 여기서 node를 의마하는 것으로 보여진다.
 
