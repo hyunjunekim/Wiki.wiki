@@ -95,7 +95,22 @@ var initMessageHandler = (ws) => {
     });
 
 };
+
 `
+
+위 코드가 노드간 메세지를 핸들링 하는 코드이다. 단순히 메세지는 총 3가지이다.
+
+메세지 : QUERY_LATEST
+
+최근에 생성한 블록 데이터를 요청
+
+메세지 : QUERY_ALL
+
+모든 블록 데이터를 요청
+
+메세지 : RESPONSE_BLOCKCHAIN
+
+QUERY_LATEST 메세지에 의한 요청
 
 
  
