@@ -1,4 +1,18 @@
 참고자료 : https://github.com/lhartikk/naivechain
 해당 자료는 총 200라인으로 구성돼있는 기본 자료임
 
-1. 도입코드
+1. 사용한 라이브러리
+위 URL에서 'main.js'를 보면 다음과 같은 라이브러리를 사용 함.
+crypto-js : hash값을 sha256으로 암호화 하기 위해 사용
+            사용된 값 : index, previousHash, timestamp, data
+express : http 라이브러리로써 node들을 control하기 위해 사용한다.
+ws : web socket 라이브러리로써 node들간 통신하기 위해 사용한다.
+body-parser : json데이터를 parsing 하기 위해 사용한다.
+
+2. Block의 구성
+ #1 index (첫번째 블록은 0)
+ #2. previousHash (이전 블록의 hash값)
+ #3. timestamp (블록인 만들어진 시간)
+ #4. data (어떤 데이터도 상관없음)
+ #5. 해당 블록의 hash (hash는 sha256 암호화 알고리즘을 사용함)
+
