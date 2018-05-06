@@ -15,3 +15,12 @@ Operator : 지갑 관리해주는 컴포넌트
 
 Miner : 새로운 block을 검증해주는 컴포넌트
 (naviecoin/lib/miner)
+
+## 2 code 분석
+
+### 2.1 naivecoin 함수 호출
+도입부분 : naivecoin/bin/naivecoin.js
+
+naivecoin함수를 호출함, 다음과 같은 arguments를 넘김 (host, port, peer들, 로그레벨, 이름)
+
+naivecoin(argv.host, argv.port, argv.peers, argv.logLevel, argv.name);
