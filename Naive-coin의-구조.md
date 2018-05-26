@@ -133,5 +133,5 @@ module.exports = Block;
 
 위의 코드를 함수 레벨에서 분석하고자 한다. 위 코드는 block의 class이다.
 
-toHash() : index, previousHash, timestamp, transactions, nonce 다음과 같은 5개의 정보를 이용하여 해당 블록의 hash를 만단다.
+toHash() : index, previousHash, timestamp, transactions, nonce 다음과 같은 5개의 정보를 이용하여 해당 블록의 hash를 만든다.
 물로 hash값을 만들 때, sha256알고리즘을 이용하여 만든다.
