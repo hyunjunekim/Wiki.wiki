@@ -29,3 +29,6 @@ naivecoin(argv.host, argv.port, argv.peers, argv.logLevel, argv.name);
 
 ### 2.2 naivecoin 함수 호출 이후
 
+``` javascript
+const a = 1;
+```
