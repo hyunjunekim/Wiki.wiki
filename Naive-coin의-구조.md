@@ -63,3 +63,5 @@ module.exports = function naivecoin(host, port, peers, logLevel, name) {
 ```javascript
 let blockchain = new Blockchain(name);
 ```
+
+### 2.3 blockchain 코드 분석
