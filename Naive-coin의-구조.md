@@ -377,5 +377,15 @@ messageHash : sha256 (transaction + index + address)
 ```
 주석에 설명해 놓겠다.
 
+마지막으로 transaction을 생성하는 함수이다. 해당 함수는 json을 입력받아 transanction 객체를 만든다.
+``` javascript
+    static fromJson(data) {
+        let transaction = new Transaction();
+        R.forEachObjIndexed((value, key) => { transaction[key] = value; }, data);
+        transaction.hash = transaction.toHash();
+        return transaction;
+    }
+```
+
 #### 2.3.3 transactions (transactions.js)
 
