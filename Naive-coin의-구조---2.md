@@ -90,11 +90,26 @@ getAllBlocks() {
 }
 ```
 
-##### 2.3.4.3 getBlockByIndex(index) 함수
+##### 2.3.4.3 getBlockByIndex() 함수
 ``` javascript
 // 해당 인덱스 번호의 block 정보를 가져옴.
 getBlockByIndex(index) {
     // propEq = property equal
     return R.find(R.propEq('index', index), this.blocks);
 }
+```
+
+
+##### 2.3.4.4 getBlockByHash() 함수
+``` javascript
+// hash값을 이용해요 해당 block정보를 chain에서 찾는다.
+getBlockByHash(hash) {
+   return R.find(R.propEq('hash', hash), this.blocks);
+}
+```
+
+##### 2.3.4.5 getLastBlock() 함수
+``` javascript
+// array에서 마지막 불록을 가져온다.
+return R.last(this.blocks);
 ```
