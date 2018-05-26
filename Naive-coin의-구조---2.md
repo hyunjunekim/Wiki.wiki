@@ -94,6 +94,7 @@ getAllBlocks() {
 ``` javascript
 // 해당 인덱스 번호의 block 정보를 가져옴.
 getBlockByIndex(index) {
+    // propEq = property equal
     return R.find(R.propEq('index', index), this.blocks);
 }
 ```
