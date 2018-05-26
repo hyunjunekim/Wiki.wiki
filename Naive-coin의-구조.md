@@ -277,6 +277,48 @@ toHash() : 위에 언급한 것과 같이 id + type + data를 이용하여 hash�
 
 check() : 약간 복잡한 함수이다. 라인 by 라인으로 살펴보도록 하겠다.
 
+``` javascript
+        let isTransactionHashValid = this.hash == this.toHash();
+
+        if (!isTransactionHashValid) {
+            // error
+        }
+```
+위 코드는 해당 transaction의 hash값이 일치하는지 확인 함.
+
+``` javascript
+        R.map((txInput) => {
+            let txInputHash = CryptoUtil.hash({
+                transaction: txInput.transaction,
+                index: txInput.index,
+                address: txInput.address
+            });
+            let isValidSignature =
+                CryptoEdDSAUtil.verifySignature(txInput.address, txInput.signature, txInputHash);
+
+            if (!isValidSignature) {
+                // error
+            }
+        }, this.data.inputs);
+```
+위 코드는 input에 있는 값을의 signature가 유효한지 확인함.
+signature가 유효한지 확인하는 함수는 'verifysignature'함수 이다.
+
+``` javascript
+    static verifySignature(publicKey, signature, messageHash) {
+        // 1. public key(지갑의 address)를 16진수로 변환
+        let key = ec.keyFromPublic(publicKey, 'hex');
+        // 2. public key를 조합하여 signature와 messageHash값이 유효한지 확인함.
+        // ???
+        let verified = key.verify(messageHash, signature);
+        console.debug(`Verified: ${verified}`);
+        return verified;
+    }
+```
+publickey : 지갑의 address
+signature : transaction의 signatrure
+messageHash : sha256 (transaction + index + address)
+
 
 #### 2.3.3 transactions (transactions.js)
 
