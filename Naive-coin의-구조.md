@@ -309,7 +309,8 @@ signature가 유효한지 확인하는 함수는 'verifysignature'함수 이다.
         // 1. public key(지갑의 address)를 16진수로 변환
         let key = ec.keyFromPublic(publicKey, 'hex');
         // 2. public key를 조합하여 signature와 messageHash값이 유효한지 확인함.
-        // ???
+        // 3. public key를 가지고 signature의 암호를 풀었을 때 messageHash값과 동일한지
+        // check 한다.
         let verified = key.verify(messageHash, signature);
         console.debug(`Verified: ${verified}`);
         return verified;
@@ -317,7 +318,7 @@ signature가 유효한지 확인하는 함수는 'verifysignature'함수 이다.
 ```
 publickey : 지갑의 address
 
-signature : transaction의 signatrure
+signature : public key( sha256(transaction + index + address) )
 
 messageHash : sha256 (transaction + index + address)
 
