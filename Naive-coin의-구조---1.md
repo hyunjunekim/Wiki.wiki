@@ -386,6 +386,6 @@ messageHash : sha256 (transaction + index + address)
         return transaction;
     }
 ```
-
+Naive coin의 구조 - 2에서 계속
 #### 2.3.3 transactions (transactions.js)
 
