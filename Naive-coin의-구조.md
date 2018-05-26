@@ -206,11 +206,74 @@ transaction 구조는 아래와 같다. 해당 정보는 block의 transactions �
 
 id : 임의의 값이 들어가게 된다.
 
-hash : sha256(id + data)
+hash : sha256(id + type + data)
 
 type : regular, fee 그리고 reward로 구선된다.
 
 data : input과 output데이터 2가지로 나누어 진다.
+
+코드를 보면 총 3가지 함수가 존재한다. toHash, check 그리고 fromJson이다.
+
+``` javascript
+toHash() {
+        return CryptoUtil.hash(this.id + this.type + JSON.stringify(this.data));
+}
+```
+
+toHash() : 위에 언급한 것과 같이 id + type + data를 이용하여 hash값을 생성한다.
+
+``` javascript
+    check() {
+        // Check if the transaction hash is correct
+        let isTransactionHashValid = this.hash == this.toHash();
+
+        if (!isTransactionHashValid) {
+            console.error(`Invalid transaction hash '${this.hash}'`);
+            throw new TransactionAssertionError(`Invalid transaction hash '${this.hash}'`, this);
+        }
+
+        // Check if the signature of all input transactions are correct (transaction data is signed by the public key of the address)
+        R.map((txInput) => {
+            let txInputHash = CryptoUtil.hash({
+                transaction: txInput.transaction,
+                index: txInput.index,
+                address: txInput.address
+            });
+            let isValidSignature = CryptoEdDSAUtil.verifySignature(txInput.address, txInput.signature, txInputHash);
+
+            if (!isValidSignature) {
+                console.error(`Invalid transaction input signature '${JSON.stringify(txInput)}'`);
+                throw new TransactionAssertionError(`Invalid transaction input signature '${JSON.stringify(txInput)}'`, txInput);
+            }
+        }, this.data.inputs);
+
+
+        if (this.type == 'regular') {
+            // Check if the sum of input transactions are greater than output transactions, it needs to leave some room for the transaction fee
+            let sumOfInputsAmount = R.sum(R.map(R.prop('amount'), this.data.inputs));
+            let sumOfOutputsAmount = R.sum(R.map(R.prop('amount'), this.data.outputs));
+
+            let isInputsAmountGreaterOrEqualThanOutputsAmount = R.gte(sumOfInputsAmount, sumOfOutputsAmount);
+
+            if (!isInputsAmountGreaterOrEqualThanOutputsAmount) {
+                console.error(`Invalid transaction balance: inputs sum '${sumOfInputsAmount}', outputs sum '${sumOfOutputsAmount}'`);
+                throw new TransactionAssertionError(`Invalid transaction balance: inputs sum '${sumOfInputsAmount}', outputs sum '${sumOfOutputsAmount}'`, { sumOfInputsAmount, sumOfOutputsAmount });
+            }
+
+            let isEnoughFee = (sumOfInputsAmount - sumOfOutputsAmount) >= Config.FEE_PER_TRANSACTION; // 1 because the fee is 1 satoshi per transaction
+
+            if (!isEnoughFee) {
+                console.error(`Not enough fee: expected '${Config.FEE_PER_TRANSACTION}' got '${(sumOfInputsAmount - sumOfOutputsAmount)}'`);
+                throw new TransactionAssertionError(`Not enough fee: expected '${Config.FEE_PER_TRANSACTION}' got '${(sumOfInputsAmount - sumOfOutputsAmount)}'`, { sumOfInputsAmount, sumOfOutputsAmount, FEE_PER_TRANSACTION: Config.FEE_PER_TRANSACTION });
+            }
+        }
+
+        return true;
+    }
+```
+
+check() : 약간 복잡한 함수이다. 라인 by 라인으로 살펴보도록 하겠다.
+
 
 #### 2.3.3 transactions (transactions.js)
 
