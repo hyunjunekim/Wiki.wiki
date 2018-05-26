@@ -145,3 +145,22 @@ fromJson() : 블록을 생성하는 함수. json format을 이용하여 block �
 #### 2.3.2 blocks
 
 다음으로 blocks.js를 분석하고자 한다.
+
+``` javascript
+const Block = require('./block');
+const R = require('ramda');
+
+class Blocks extends Array {
+    static fromJson(data) {
+        let blocks = new Blocks();
+        R.forEach((block) => { blocks.push(Block.fromJson(block)); }, data);
+        return blocks;
+    }
+}
+
+module.exports = Blocks;
+```
+Blocks는 Array를 상속받은 객체이다.
+
+fromJson() : 해당 함수를 이용하여 blocks를 생선한다.
+
