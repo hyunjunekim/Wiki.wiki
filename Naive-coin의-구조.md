@@ -171,7 +171,8 @@ transaction 구조는 아래와 같다. 해당 정보는 block의 transactions �
 ``` javascript
 { // Transaction
     "id": "84286bba8d...7477efdae1", // random id (64 bytes)
-    "hash": "f697d4ae63...c1e85f0ac3", // hash taken from the contents of the transaction: sha256 (id + data) (64 bytes)
+    "hash": "f697d4ae63...c1e85f0ac3",
+    // hash taken from the contents of the transaction: sha256 (id + data) (64 bytes)
     "type": "regular", // transaction type (regular, fee, reward)
     "data": {
         "inputs": [ // Transaction inputs
@@ -202,3 +203,10 @@ transaction 구조는 아래와 같다. 해당 정보는 block의 transactions �
     }
 }
 ```
+
+id : 임의의 값이 들어가게 된다.
+hash : sha256(id + data)
+type : regular, fee 그리고 reward로 구선된다.
+data : input과 output데이터 2가지로 나누어 진다.
+
+
