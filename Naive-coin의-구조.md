@@ -92,3 +92,42 @@ block chain 코드는 ./lib/blockchain 폴더안에 존재한다.
 ```
 naive coin은 위와같은 'block'의 형태를 가지고 있다.
 위의 주석을 보면 대충 어떤 구조인지는 파악이 가능하다.
+
+``` javascript
+class Block {
+    toHash() {
+        // INFO: There are different implementations of the hash algorithm, for example: https://en.bitcoin.it/wiki/Hashcash
+        return CryptoUtil.hash(this.index + this.previousHash + this.timestamp + JSON.stringify(this.transactions) + this.nonce);
+    }
+
+    getDifficulty() {
+        // 14 is the maximum precision length supported by javascript
+        return parseInt(this.hash.substring(0, 14), 16);
+    }
+
+    static get genesis() {
+        // The genesis block is fixed
+        return Block.fromJson(Config.genesisBlock);
+    }
+
+    static fromJson(data) {
+        let block = new Block();
+        R.forEachObjIndexed((value, key) => {
+            if (key == 'transactions' && value) {
+                block[key] = Transactions.fromJson(value);
+            } else {
+                block[key] = value;
+            }
+        }, data);
+
+        block.hash = block.toHash();
+        return block;
+    }
+
+}
+
+module.exports = Block;
+```
+
+위의 코드를 함수 레벨에서 분석하고자 한다. 위 코드는 block의 class이다.
+toHash() : 
