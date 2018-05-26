@@ -348,5 +348,34 @@ messageHash : sha256 (transaction + index + address)
 ```
 해당 transaction의 코인의 양이 유효한지 확인한다. 해당 fee들은 node(채굴자)들이 나누어 갖는다.
 
+``` javascript
+        if (this.type == 'regular') {
+            // Check if the sum of input transactions are greater than output transactions,
+            // it needs to leave some room for the transaction fee
+            // Input 코인수를 합함
+            let sumOfInputsAmount =
+                R.sum(R.map(R.prop('amount'), this.data.inputs));
+            // Ouput 코인수를 합함
+            let sumOfOutputsAmount =
+                R.sum(R.map(R.prop('amount'), this.data.outputs));
+
+            let isInputsAmountGreaterOrEqualThanOutputsAmount =
+                R.gte(sumOfInputsAmount, sumOfOutputsAmount);
+            // Input >= out 양이 아니라면 에러 발생
+            if (!isInputsAmountGreaterOrEqualThanOutputsAmount) {
+                // error
+            }
+
+            // 1 because the fee is 1 satoshi per transaction
+            // Input양과 Ouput양의 차가 수수료보다 작다면 에러 발생
+            let isEnoughFee = (sumOfInputsAmount - sumOfOutputsAmount) >= Config.FEE_PER_TRANSACTION;
+
+            if (!isEnoughFee) {
+                // error
+            }
+        }
+```
+주석에 설명해 놓겠다.
+
 #### 2.3.3 transactions (transactions.js)
 
