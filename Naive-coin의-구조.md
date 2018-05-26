@@ -91,3 +91,4 @@ block chain 코드는 ./lib/blockchain 폴더안에 존재한다.
 }
 ```
 naive coin은 위와같은 'block'의 형태를 가지고 있다.
+위의 주석을 보면 대충 어떤 구조인지는 파악이 가능하다.
