@@ -64,6 +64,19 @@ init() {
         // block에 기록하는 작업을 한다. 그것을 mining이라고 할 수있다.
         // bitcoin의 경우 10분에 한번씩 transaction양에 상관없이 block 을 생성한다.
         console.info('Removing transactions that are in the blockchain');
-        R.forEach(this.removeBlockTransactionsFromTransactions.bind(this), this.blocks);
+        // 해당 부분은 밑에서 다시 설명하겠다.
+        R.forEach(this.removeBlockTransactionsFromTransactions.bind(this),
+                  this.blocks);
+}
+```
+여기서 잠깐 JS문법을 잠깐 설명하겠다. (argument) => {} 이것은 function(argument) {} 와 유사하다.
+깊게 들어가면 차이가 있지만 말이다.
+
+``` javascript
+removeBlockTransactionsFromTransactions(newBlock) {
+        this.transactions = R.reject((transaction) => {
+            return R.find(R.propEq('id', transaction.id), newBlock.transactions);
+        }, this.transactions);
+        this.transactionsDb.write(this.transactions);
 }
 ```
