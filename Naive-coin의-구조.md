@@ -57,3 +57,9 @@ module.exports = function naivecoin(host, port, peers, logLevel, name) {
     httpServer.listen(host, port);
 };
 ```
+
+위에 코드와 같이 blockchain 을 생성하는 부분부터 보기로 하겠다.
+
+```javascript
+let blockchain = new Blockchain(name);
+```
