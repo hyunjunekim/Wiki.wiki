@@ -26,3 +26,6 @@ naivecoin함수를 호출함, 다음과 같은 arguments를 넘김 (host, port, 
 naivecoin(argv.host, argv.port, argv.peers, argv.logLevel, argv.name);
 
 함수 내부는 naivecoin/lib/naivecoin.js 내에 존재 함. 해당함수 내에서 blockchin, operator, miner, node, httpServer를 생성 함.
+
+### 2.2 naivecoin 함수 호출 이후
+
