@@ -27,7 +27,8 @@ fromJson 함수를 이용하여 json포멧을 기반으로 transactions 객체�
 ##### 2.3.4.1 constructor(생성자)
 
 ``` javascript
-    constructor(dbName) {
+// 생성자
+constructor(dbName) {
         // 1. block들이 저장돼 있는 db를 읽는다.
         this.blocksDb = new Db('data/' + dbName + '/' +
                                BLOCKCHAIN_FILE, new Blocks());
