@@ -66,7 +66,7 @@ let blockchain = new Blockchain(name);
 
 ### 2.3 blockchain 코드 분석
 block chain 코드는 ./lib/blockchain 폴더안에 존재한다.
-여러가지 폴더가 존재하면 'block'과 'transaction'이 가장 중요한 단위로 보여진다.
+여러가지 폴더가 존재하며 'block'과 'transaction'이 가장 중요한 단위로 보여진다.
 
 첫번째로 block.js를 살펴보도록 하겠다.
 #### 2.3.1 block
