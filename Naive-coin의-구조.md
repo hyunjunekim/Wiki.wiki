@@ -239,7 +239,8 @@ toHash() : 위에 언급한 것과 같이 id + type + data를 이용하여 hash�
                 index: txInput.index,
                 address: txInput.address
             });
-            let isValidSignature = CryptoEdDSAUtil.verifySignature(txInput.address, txInput.signature, txInputHash);
+            let isValidSignature =
+                CryptoEdDSAUtil.verifySignature(txInput.address, txInput.signature, txInputHash);
 
             if (!isValidSignature) {
                 // error
@@ -250,10 +251,13 @@ toHash() : 위에 언급한 것과 같이 id + type + data를 이용하여 hash�
         if (this.type == 'regular') {
             // Check if the sum of input transactions are greater than output transactions,
             // it needs to leave some room for the transaction fee
-            let sumOfInputsAmount = R.sum(R.map(R.prop('amount'), this.data.inputs));
-            let sumOfOutputsAmount = R.sum(R.map(R.prop('amount'), this.data.outputs));
+            let sumOfInputsAmount =
+                R.sum(R.map(R.prop('amount'), this.data.inputs));
+            let sumOfOutputsAmount =
+                R.sum(R.map(R.prop('amount'), this.data.outputs));
 
-            let isInputsAmountGreaterOrEqualThanOutputsAmount = R.gte(sumOfInputsAmount, sumOfOutputsAmount);
+            let isInputsAmountGreaterOrEqualThanOutputsAmount =
+                R.gte(sumOfInputsAmount, sumOfOutputsAmount);
 
             if (!isInputsAmountGreaterOrEqualThanOutputsAmount) {
                 // error
