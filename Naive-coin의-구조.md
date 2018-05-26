@@ -141,3 +141,7 @@ getDifficulty() : 해당 블록의 난이도를 가져오는 함수
 genesis() : 최초의 블록의 정보를 가져오는 함수. 해당 정보는 config.js에 존재함.
 
 fromJson() : 블록을 생성하는 함수. json format을 이용하여 block 객체를 생성함.
+
+#### 2.3.2 blocks
+
+다음으로 blocks.js를 분석하고자 한다.
