@@ -80,3 +80,11 @@ removeBlockTransactionsFromTransactions(newBlock) {
         this.transactionsDb.write(this.transactions);
 }
 ```
+
+##### 2.3.4.2 getAllBlocks() 함수
+``` javascript
+getAllBlocks() {
+// chain 내 모든 블록들을 가져오는 함수
+        return this.blocks;
+}
+```
