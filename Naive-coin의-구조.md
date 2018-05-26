@@ -165,7 +165,7 @@ Blocks는 Array를 상속받은 객체이다.
 fromJson() : 해당 함수를 이용하여 blocks를 생선한다.
 
 
-#### 2.3.3 transaction
+#### 2.3.3 transaction (transaction.js)
 
 transaction 구조는 아래와 같다. 해당 정보는 block의 transactions 값으로 저장되게 된다.
 ``` javascript
@@ -205,8 +205,12 @@ transaction 구조는 아래와 같다. 해당 정보는 block의 transactions �
 ```
 
 id : 임의의 값이 들어가게 된다.
+
 hash : sha256(id + data)
+
 type : regular, fee 그리고 reward로 구선된다.
+
 data : input과 output데이터 2가지로 나누어 진다.
 
+#### 2.3.3 transactions (transactions.js)
 
