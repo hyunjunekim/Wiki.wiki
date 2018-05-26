@@ -137,3 +137,5 @@ toHash() : index, previousHash, timestamp, transactions, nonce 다음과 같은 
 물로 hash값을 만들 때, sha256알고리즘을 이용하여 만든다.
 
 getDifficulty() : 해당 블록의 난이도를 가져오는 함수
+
+genesis() : 최초의 블록의 정보를 가져오는 함수. 해당 정보는 config.js에 존재함.
