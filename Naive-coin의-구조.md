@@ -316,7 +316,9 @@ signature가 유효한지 확인하는 함수는 'verifysignature'함수 이다.
     }
 ```
 publickey : 지갑의 address
+
 signature : transaction의 signatrure
+
 messageHash : sha256 (transaction + index + address)
 
 
