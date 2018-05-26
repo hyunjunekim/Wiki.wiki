@@ -29,9 +29,11 @@ fromJson 함수를 이용하여 json포멧을 기반으로 transactions 객체�
 ``` javascript
     constructor(dbName) {
         // 1. block들이 저장돼 있는 db를 읽는다.
-        this.blocksDb = new Db('data/' + dbName + '/' + BLOCKCHAIN_FILE, new Blocks());
+        this.blocksDb = new Db('data/' + dbName + '/' +
+                               BLOCKCHAIN_FILE, new Blocks());
         // 2. transaction 정보들이 저장돼 있는 db를 읽는다.
-        this.transactionsDb = new Db('data/' + dbName + '/' + TRANSACTIONS_FILE, new Transactions());
+        this.transactionsDb = new Db('data/' + dbName + '/' +
+                                     TRANSACTIONS_FILE, new Transactions());
 
         // db에 블록들의 있다면 정보를 얻어 온다.
         this.blocks = this.blocksDb.read(Blocks);
