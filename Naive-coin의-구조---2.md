@@ -50,7 +50,7 @@ fromJson 함수를 이용하여 json포멧을 기반으로 transactions 객체�
 ```
 아래는 초기화 함수이다.
 ``` javascript
-    init() {
+init() {
         // 만약 생성된 블록이 하나도 없다면(db에서 못가져 왔다면)
         // genesis block을 생성하고 db에 작성한다.
         if (this.blocks.length == 0) {
