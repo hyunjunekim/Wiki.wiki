@@ -131,5 +131,6 @@ return Math.max(
 BASE_DIFFICULTY = 9007199254740991
 
 >https://en.bitcoin.it/wiki/Difficulty
+>https://github.com/hyunjunekim/Wiki/wiki/Difficulty
 
 DIFFICULTY = BASE_DIFFICULTY / ((BLOCK_LENGTH + 1 / 5) ^ 5)
