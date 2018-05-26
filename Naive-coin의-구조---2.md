@@ -88,3 +88,11 @@ getAllBlocks() {
         return this.blocks;
 }
 ```
+
+##### 2.3.4.3 getBlockByIndex(index) 함수
+``` javascript
+// 해당 인덱스 번호의 block 정보를 가져옴.
+getBlockByIndex(index) {
+    return R.find(R.propEq('index', index), this.blocks);
+}
+```
