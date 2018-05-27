@@ -101,3 +101,9 @@ addTransaction(newTransaction, emit = true) {
     }
 }
 ```
+
+2.3.4.14 checkBlock() 함수
+
+``` javascript
+a =1;
+```
