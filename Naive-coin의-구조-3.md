@@ -30,25 +30,26 @@ checkChain(blockchainToValidate) {
 // 이 함수가 존재하는 이유는 새로운 peer와 기존 peer들간 동기화를 위해 있는 것으로 보여진다.
 // 다른 모듈을 분석할 때 윤각이 나올 것으로 보여진다.
 replaceChain(newBlockchain) {
-    // It doesn't make sense to replace this blockchain by a smaller one
+    // 자신의 블록의 개수가 newBlockchain보다 많다면 skip한다. 
     if (newBlockchain.length <= this.blocks.length) {
         console.error('Blockchain shorter than the current blockchain');
         throw new BlockchainAssertionError
                   ('Blockchain shorter than the current blockchain');
     }
 
-    // Verify if the new blockchain is correct
+    // 해당 block chain이 유효한 것이지 확인한다.
     this.checkChain(newBlockchain);
 
-    // Get the blocks that diverges from our blockchain
+    // 유효하다면 기존의 block chain내 있는 블록만 뺀 block들의 리스트를 만든다.
     let newBlocks = R.takeLast
                       (newBlockchain.length - this.blocks.length, newBlockchain);
 
-    // Add each new block to the blockchain
+    // 현재 block chain내에 없는 블록들을 chain내에 넣는다.
     R.forEach((block) => {
         this.addBlock(block, false);
     }, newBlocks);
 
+    // 마지막으로 'blockchainReplaced'라는 이벤트를 발생시킨다.
     this.emitter.emit('blockchainReplaced', newBlocks);
 }
 ```
