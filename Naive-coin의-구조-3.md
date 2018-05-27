@@ -80,3 +80,21 @@ addBlock(newBlock, emit = true) {
     }
 }
 ```
+
+2.3.4.13 addTransaction() 함수
+
+``` javascript
+addTransaction(newTransaction, emit = true) {
+    // It only adds the transaction if it's valid
+    if (this.checkTransaction(newTransaction)) {
+        this.transactions.push(newTransaction);
+        this.transactionsDb.write(this.transactions);
+
+        console.info(`Transaction added: ${newTransaction.id}`);
+        console.debug(`Transaction added: ${JSON.stringify(newTransaction)}`);
+        if (emit) this.emitter.emit('transactionAdded', newTransaction);
+
+        return newTransaction;
+    }
+}
+```
