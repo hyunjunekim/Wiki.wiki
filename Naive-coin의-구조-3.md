@@ -161,3 +161,41 @@ checkBlock(newBlock, previousBlock) {
     return true;
 }
 ```
+
+2.3.4.15 checkTransaction() 함수
+
+``` javascript
+checkTransaction(transaction) {
+        // Check the transaction
+        transaction.check(transaction);
+
+        // Verify if the transaction isn't already in the blockchain
+        let isNotInBlockchain = R.all((block) => {
+            return R.none(R.propEq('id', transaction.id), block.transactions);
+        }, this.blocks);
+
+        if (!isNotInBlockchain) {
+            console.error(`Transaction '${transaction.id}' is already in the blockchain`);
+            throw new TransactionAssertionError(`Transaction '${transaction.id}' is already in the blockchain`, transaction);
+        }
+
+        // Verify if all input transactions are unspent in the blockchain
+        let isInputTransactionsUnspent = R.all(R.equals(false), R.flatten(R.map((txInput) => {
+            return R.map(
+                R.pipe(
+                    R.prop('transactions'),
+                    R.map(R.pipe(
+                        R.path(['data', 'inputs']),
+                        R.contains({ transaction: txInput.transaction, index: txInput.index })
+                    ))
+                ), this.blocks);
+        }, transaction.data.inputs)));
+
+        if (!isInputTransactionsUnspent) {
+            console.error(`Not all inputs are unspent for transaction '${transaction.id}'`);
+            throw new TransactionAssertionError(`Not all inputs are unspent for transaction '${transaction.id}'`, transaction.data.inputs);
+        }
+
+        return true;
+}
+```
