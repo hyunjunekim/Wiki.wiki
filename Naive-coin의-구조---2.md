@@ -123,7 +123,8 @@ getDifficulty(index) {
 // 인덱스가 없으면 blocks 최대길이를 잡고 난이도를 계산
 return Math.max(
     Math.floor( BASE_DIFFICULTY / 
-      Math.pow(Math.floor(((index || this.blocks.length) + 1) / EVERY_X_BLOCKS) + 1, POW_CURVE)), 0);
+      Math.pow(Math.floor(((index || this.blocks.length) + 1)
+                   / EVERY_X_BLOCKS) + 1, POW_CURVE)), 0);
 }
 ```
 위 공식을 보도록 하자.
