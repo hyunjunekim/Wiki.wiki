@@ -25,10 +25,10 @@ checkChain(blockchainToValidate) {
 ```
 
 ##### 2.3.4.11 replaceChain() 함수
+``` javascript
 // 입력으로 새로운 block chain을 받는다.
 // 이 함수가 존재하는 이유는 새로운 peer와 기존 peer들간 동기화를 위해 있는 것으로 보여진다.
 // 다른 모듈을 분석할 때 윤각이 나올 것으로 보여진다.
-``` javascript
 replaceChain(newBlockchain) {
     // It doesn't make sense to replace this blockchain by a smaller one
     if (newBlockchain.length <= this.blocks.length) {
