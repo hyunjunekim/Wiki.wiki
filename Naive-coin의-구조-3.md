@@ -53,3 +53,23 @@ replaceChain(newBlockchain) {
     this.emitter.emit('blockchainReplaced', newBlocks);
 }
 ```
+
+##### 2.3.4.12 addBlock() 함수
+
+``` javascript
+// block chain에 block을 추가하는 기본적인 함수.
+addBlock(newBlock, emit = true) {
+    if (this.checkBlock(newBlock, this.getLastBlock())) {
+        this.blocks.push(newBlock);
+        this.blocksDb.write(this.blocks);
+
+        this.removeBlockTransactionsFromTransactions(newBlock);
+
+        console.info(`Block added: ${newBlock.hash}`);
+        console.debug(`Block added: ${JSON.stringify(newBlock)}`);
+        if (emit) this.emitter.emit('blockAdded', newBlock);
+
+        return newBlock;
+    }
+}
+```
