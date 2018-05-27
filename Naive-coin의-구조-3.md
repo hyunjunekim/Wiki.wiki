@@ -33,15 +33,16 @@ replaceChain(newBlockchain) {
     // It doesn't make sense to replace this blockchain by a smaller one
     if (newBlockchain.length <= this.blocks.length) {
         console.error('Blockchain shorter than the current blockchain');
-        throw new BlockchainAssertionError('Blockchain shorter than the current blockchain');
+        throw new BlockchainAssertionError
+                  ('Blockchain shorter than the current blockchain');
     }
 
     // Verify if the new blockchain is correct
     this.checkChain(newBlockchain);
 
     // Get the blocks that diverges from our blockchain
-    console.info('Received blockchain is valid. Replacing current blockchain with received blockchain');
-    let newBlocks = R.takeLast(newBlockchain.length - this.blocks.length, newBlockchain);
+    let newBlocks = R.takeLast
+                      (newBlockchain.length - this.blocks.length, newBlockchain);
 
     // Add each new block to the blockchain
     R.forEach((block) => {
