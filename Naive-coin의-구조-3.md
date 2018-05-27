@@ -127,9 +127,11 @@ checkBlock(newBlock, previousBlock) {
           + MINING_REWARD;
 
     let sumOfOutputsAmount = R.sum(R.flatten(R.map(
-    R.compose(R.map(R.prop('amount')), R.prop('outputs'), R.prop('data')), newBlock.transactions)));
+    R.compose(R.map(R.prop('amount')), R.prop('outputs'), R.prop('data')),
+              newBlock.transactions)));
 
-    let isInputsAmountGreaterOrEqualThanOutputsAmount = R.gte(sumOfInputsAmount, sumOfOutputsAmount);
+    let isInputsAmountGreaterOrEqualThanOutputsAmount =
+        R.gte(sumOfInputsAmount, sumOfOutputsAmount);
 
     if (!isInputsAmountGreaterOrEqualThanOutputsAmount) {
 
