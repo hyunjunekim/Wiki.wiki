@@ -114,7 +114,7 @@ getBlockByHash(hash) {
 return R.last(this.blocks);
 ```
 
-##### 2.3.4.6 getDifficulty() 함수 * 중요 *
+##### 2.3.4.6 getDifficulty() 함수 * 중요 * (다른거 정리후 요약)
 난이도 조절 : nonce 계산에 있어 중요한 값을 만든다.
 
 ``` javascript
@@ -135,3 +135,31 @@ BASE_DIFFICULTY = 9007199254740991
 >https://github.com/hyunjunekim/Wiki/wiki/Difficulty
 
 DIFFICULTY = BASE_DIFFICULTY / ((BLOCK_LENGTH + 1 / 5) ^ 5)
+
+##### 2.3.4.7 getAllTransactions() 함수
+
+``` javascript
+getAllTransactions() {
+    // blockchain에 처리가 안된 transaction들을 가지고 옴.
+    return this.transactions;
+}
+```
+
+##### 2.3.4.8 getTransactionById() 함수
+
+``` javascript
+getTransactionById(id) {
+    // transacion의 id를 이용하여 transaction을 가져옴
+    // id값을 random한 hash값이다.
+    return R.find(R.propEq('id', id), this.transactions);
+}
+```
+
+##### 2.3.4.9 getTransactionFromBlocks() 함수
+
+``` javascript
+getTransactionFromBlocks(transactionId) {
+    // transaction id를 이용해서 block안에 있는 transaction을 찾아옴.
+    return R.find(R.compose(R.find(R.propEq('id', transactionId)), R.prop('transactions')), this.blocks);
+}
+```
