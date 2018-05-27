@@ -59,14 +59,21 @@ replaceChain(newBlockchain) {
 ``` javascript
 // block chain에 block을 추가하는 기본적인 함수.
 addBlock(newBlock, emit = true) {
+    // 현재 시스템에 있는 마지막 블록에 해당 새로운 블록이 들어갈 수
+    // 있는지 확인을 함.
     if (this.checkBlock(newBlock, this.getLastBlock())) {
+        // 해당 블록을 chain에 넣는다.
         this.blocks.push(newBlock);
+        // db에 새로운 블록과 함께 데이터를 쓴다.
         this.blocksDb.write(this.blocks);
 
+        // 새로운 블록에 있는 tansaction들과 아직 처리되지 않은 transaction들을
+        // 비교하여, 있다면 제거한다.
         this.removeBlockTransactionsFromTransactions(newBlock);
 
         console.info(`Block added: ${newBlock.hash}`);
         console.debug(`Block added: ${JSON.stringify(newBlock)}`);
+        // emit값이 true이면 'blockAdded' Event를 발생시킨다.
         if (emit) this.emitter.emit('blockAdded', newBlock);
 
         return newBlock;
