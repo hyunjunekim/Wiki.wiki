@@ -14,6 +14,7 @@ checkChain(blockchainToValidate) {
         for (let i = 1; i < blockchainToValidate.length; i++) {
             // checkBlock 함수는 밑에서 설명하겠다.
             // 앞과 뒤의 block을 보고 검사하는 것이라고 생각하고 넘어가자.
+            // 2.3.4.14 checkBlock() 함수
             this.checkBlock(blockchainToValidate[i], blockchainToValidate[i - 1]);
         }
     } catch (ex) {
@@ -61,6 +62,7 @@ replaceChain(newBlockchain) {
 addBlock(newBlock, emit = true) {
     // 현재 시스템에 있는 마지막 블록에 해당 새로운 블록이 들어갈 수
     // 있는지 확인을 함.
+    // 2.3.4.14 checkBlock() 함수
     if (this.checkBlock(newBlock, this.getLastBlock())) {
         // 해당 블록을 chain에 넣는다.
         this.blocks.push(newBlock);
@@ -105,47 +107,57 @@ addTransaction(newTransaction, emit = true) {
 2.3.4.14 checkBlock() 함수
 
 ``` javascript
+// 해당 블록이 유효한지 확인하는 함수
 checkBlock(newBlock, previousBlock) {
     const blockHash = newBlock.toHash();
-
+    // 다음 블록인지 index로 확인
     if (previousBlock.index + 1 !== newBlock.index) {
-
+        return false;
     } else if (previousBlock.hash !== newBlock.previousHash) {
-
+        // 이전 해쉬 값이 맞는지 확인
+        return false;
     } else if (blockHash !== newBlock.hash) { 
-
+        // 잘 계산된 해쉬 값인지 확인
+        return false;
     } else if (newBlock.getDifficulty() >= this.getDifficulty(newBlock.index)) { 
-
+        // 난이도가 맞는지 확인
+        return false;
     }
 
     // For each transaction in this block, check if it is valid
+    // 새로운 블록의 transaction이 유효환지 확인
     R.forEach(this.checkTransaction.bind(this), newBlock.transactions);
 
+    // 해당 불록 내 transaction의 input의 합
     let sumOfInputsAmount = R.sum(R.flatten(
     R.map(R.compose(R.map(
           R.prop('amount')), R.prop('inputs'), R.prop('data')), newBlock.transactions)))
           + MINING_REWARD;
 
+    // 해당 블록 내 transaction의 output의 합
     let sumOfOutputsAmount = R.sum(R.flatten(R.map(
     R.compose(R.map(R.prop('amount')), R.prop('outputs'), R.prop('data')),
               newBlock.transactions)));
 
+    // inputs 양 >= output 양 이면 통과
     let isInputsAmountGreaterOrEqualThanOutputsAmount =
         R.gte(sumOfInputsAmount, sumOfOutputsAmount);
 
     if (!isInputsAmountGreaterOrEqualThanOutputsAmount) {
-
+        return false;
     }
 
     let transactionsByType = R.countBy(R.prop('type'), newBlock.transactions);
+    // transaction의 Type이 fee이면 1보다 커야함. (현재 naive coin의 fee는 1코인임)
     if (transactionsByType.fee && transactionsByType.fee > 1) {
-
+        return false;
     }
 
+    // transaction의 type이 reward이면 1보다 커야함.
     if (transactionsByType.reward && transactionsByType.reward > 1) {
-
+        return false;
     }
-
+    // block 체크 완료
     return true;
 }
 ```
