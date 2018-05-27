@@ -85,13 +85,16 @@ addBlock(newBlock, emit = true) {
 
 ``` javascript
 addTransaction(newTransaction, emit = true) {
-    // It only adds the transaction if it's valid
+    // 유효한 transaction인지를 확인한다.
     if (this.checkTransaction(newTransaction)) {
+        // 아직 미처리된 transaction 버퍼에 넣는다.
         this.transactions.push(newTransaction);
+        // db에 transaction을 저장한다.
         this.transactionsDb.write(this.transactions);
 
         console.info(`Transaction added: ${newTransaction.id}`);
         console.debug(`Transaction added: ${JSON.stringify(newTransaction)}`);
+        // emit을 이용하여 'transactionAdded' event를 발생시킨다.
         if (emit) this.emitter.emit('transactionAdded', newTransaction);
 
         return newTransaction;
