@@ -105,5 +105,44 @@ addTransaction(newTransaction, emit = true) {
 2.3.4.14 checkBlock() 함수
 
 ``` javascript
-a =1;
+checkBlock(newBlock, previousBlock) {
+    const blockHash = newBlock.toHash();
+
+    if (previousBlock.index + 1 !== newBlock.index) {
+
+    } else if (previousBlock.hash !== newBlock.previousHash) {
+
+    } else if (blockHash !== newBlock.hash) { 
+
+    } else if (newBlock.getDifficulty() >= this.getDifficulty(newBlock.index)) { 
+
+    }
+
+    // For each transaction in this block, check if it is valid
+    R.forEach(this.checkTransaction.bind(this), newBlock.transactions);
+
+    let sumOfInputsAmount = R.sum(R.flatten(
+    R.map(R.compose(R.map(R.prop('amount')), R.prop('inputs'), R.prop('data')), newBlock.transactions)))
+          + MINING_REWARD;
+
+    let sumOfOutputsAmount = R.sum(R.flatten(R.map(
+    R.compose(R.map(R.prop('amount')), R.prop('outputs'), R.prop('data')), newBlock.transactions)));
+
+    let isInputsAmountGreaterOrEqualThanOutputsAmount = R.gte(sumOfInputsAmount, sumOfOutputsAmount);
+
+    if (!isInputsAmountGreaterOrEqualThanOutputsAmount) {
+
+    }
+
+    let transactionsByType = R.countBy(R.prop('type'), newBlock.transactions);
+    if (transactionsByType.fee && transactionsByType.fee > 1) {
+
+    }
+
+    if (transactionsByType.reward && transactionsByType.reward > 1) {
+
+    }
+
+    return true;
+}
 ```
