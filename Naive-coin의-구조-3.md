@@ -23,3 +23,31 @@ checkChain(blockchainToValidate) {
     return true;
 }
 ```
+
+##### 2.3.4.11 replaceChain() 함수
+// 입력으로 새로운 block chain을 받는다.
+// 이 함수가 존재하는 이유는 새로운 peer와 기존 peer들간 동기화를 위해 있는 것으로 보여진다.
+// 다른 모듈을 분석할 때 윤각이 나올 것으로 보여진다.
+``` javascript
+replaceChain(newBlockchain) {
+    // It doesn't make sense to replace this blockchain by a smaller one
+    if (newBlockchain.length <= this.blocks.length) {
+        console.error('Blockchain shorter than the current blockchain');
+        throw new BlockchainAssertionError('Blockchain shorter than the current blockchain');
+    }
+
+    // Verify if the new blockchain is correct
+    this.checkChain(newBlockchain);
+
+    // Get the blocks that diverges from our blockchain
+    console.info('Received blockchain is valid. Replacing current blockchain with received blockchain');
+    let newBlocks = R.takeLast(newBlockchain.length - this.blocks.length, newBlockchain);
+
+    // Add each new block to the blockchain
+    R.forEach((block) => {
+        this.addBlock(block, false);
+    }, newBlocks);
+
+    this.emitter.emit('blockchainReplaced', newBlocks);
+}
+```
