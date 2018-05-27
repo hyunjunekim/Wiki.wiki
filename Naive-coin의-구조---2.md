@@ -160,6 +160,7 @@ getTransactionById(id) {
 ``` javascript
 getTransactionFromBlocks(transactionId) {
     // transaction id를 이용해서 block안에 있는 transaction을 찾아옴.
-    return R.find(R.compose(R.find(R.propEq('id', transactionId)), R.prop('transactions')), this.blocks);
+    return R.find(R.compose(R.find(R.propEq('id', transactionId)),
+                                   R.prop('transactions')), this.blocks);
 }
 ```
