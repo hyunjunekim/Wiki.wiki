@@ -122,7 +122,8 @@ checkBlock(newBlock, previousBlock) {
     R.forEach(this.checkTransaction.bind(this), newBlock.transactions);
 
     let sumOfInputsAmount = R.sum(R.flatten(
-    R.map(R.compose(R.map(R.prop('amount')), R.prop('inputs'), R.prop('data')), newBlock.transactions)))
+    R.map(R.compose(R.map(
+          R.prop('amount')), R.prop('inputs'), R.prop('data')), newBlock.transactions)))
           + MINING_REWARD;
 
     let sumOfOutputsAmount = R.sum(R.flatten(R.map(
