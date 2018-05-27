@@ -5,3 +5,4 @@
 
 # 2. 부록
 * [Difficulty 설명](https://github.com/hyunjunekim/Wiki/wiki/Difficulty)
+* [How to run EOS](https://github.com/hyunjunekim/Wiki/wiki/How-to-run-EOS-which-is-about-a-blockchain-infrastructure)
