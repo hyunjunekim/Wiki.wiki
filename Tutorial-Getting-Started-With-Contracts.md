@@ -1,1 +1,19 @@
-...주절주절...
+# Contracts 시작하기
+
+이 튜토리얼은 local block chain에서 어떻게 스마트컨트렉트를 setup하는 지에 시연하고자 한다.
+
+이 튜토리얼의 첫번째 부분은
+
+* Private Blockching 시작
+* 지갑 생성
+* the bios contract를 구동
+* 계정들(Accounts)을 생성
+
+위와 같은 부분에 포커싱 하고자 한다.
+
+두번째 부분은 개발자 분들의 개인 contract를 생성과 개발에 대한 내용이다.
+* eosio.token contract
+* 계약 교환(Exchange contract)
+* Hello world contract
+
+이 튜토리얼은 개발자 여러분 pc에 nodeos와 cleos가 설치돼 있다고 가정한다.
