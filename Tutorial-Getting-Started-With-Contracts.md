@@ -29,10 +29,22 @@ $ nodeos -e -p eosio --plugin eosio::chain_api_plugin --plugin eosio::history_ap
 ```
 
 해당 커맨드는 많은 flag들과 해당 튜토리얼에 필요한 어떤 선택적인 pluging들을 포함하고 있다.
-적절히 구동됐다면 너느 다음과 같이 매번 0.5초 마다 하나의 블럭이 생성되는것을 볼 수 있을 것이다.
+적절히 구동됐다면 당신은 다음과 같이 매번 0.5초 마다 하나의 블럭이 생성되는것을 볼 수 있을 것이다.
 
 ``` log
 ...
 3165501ms thread-0   producer_plugin.cpp:944       produce_block        ] Produced block 00000a4c898956e0... #2636 @ 2018-05-25T16:52:45.500 signed by eosio [trxs: 0, lib: 2635, confirmed: 0]
 3166004ms thread-0   producer_plugin.cpp:944       produce_block        ] Produced block 00000a4d2d4a5893... #2637 @ 2018-05-25T16:52:46.000 signed by eosio [trxs: 0, lib: 2636, confirmed: 0]
 ```
+
+이것은 너의 local blockchain이 살아있다는 의미이다.
+
+arguments의 보다 많은 정보를 얻고 싶으면 다음과 같이 해봐라
+
+``` bash
+$nodeos --help
+```
+
+# 지갑 생성(Creating a Wallet)
+
+
