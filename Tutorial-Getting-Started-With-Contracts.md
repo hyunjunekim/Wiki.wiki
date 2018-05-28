@@ -17,4 +17,13 @@
 * Hello world contract
 
 이 튜토리얼은 개발자 여러분 pc에 nodeos와 cleos가 설치돼 있다고 가정한다.
+
 (설치 방법은 여기에 설명했다. : https://github.com/hyunjunekim/Wiki/wiki/How-to-run-EOS-which-is-about-a-blockchain-infrastructure)
+
+# Starting a private Blockchin
+
+개발자는 다음과 같은 방식으로 single-node blockchain을 생성할 수 있다.
+
+``` bash
+$ nodeos -e -p eosio --plugin eosio::chain_api_plugin --plugin eosio::history_api_plugin 
+```
