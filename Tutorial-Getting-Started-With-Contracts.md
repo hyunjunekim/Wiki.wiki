@@ -17,3 +17,4 @@
 * Hello world contract
 
 이 튜토리얼은 개발자 여러분 pc에 nodeos와 cleos가 설치돼 있다고 가정한다.
+(설치 방법은 여기에 설명했다. : https://github.com/hyunjunekim/Wiki/wiki/How-to-run-EOS-which-is-about-a-blockchain-infrastructure)
