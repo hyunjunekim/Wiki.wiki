@@ -39,7 +39,7 @@ $ nodeos -e -p eosio --plugin eosio::chain_api_plugin --plugin eosio::history_ap
 
 이것은 너의 local blockchain이 살아있다는 의미이다.
 
-arguments의 보다 많은 정보를 얻고 싶으면 다음과 같이 해봐라
+arguments대한 보다 많은 정보를 얻고 싶으면 다음과 같이 해봐라
 
 ``` bash
 $nodeos --help
@@ -47,4 +47,12 @@ $nodeos --help
 
 # 지갑 생성(Creating a Wallet)
 
+wallet은 blockchain에서 action들을 인증하기 위해 필수적인 private key들의 저장 공간이다. 이들 키는 너가 생성한 암호를 이용하여 암호화 된 것이다. 물로 disk에 저장돼있다. 이 암호는 보안 암호 메니저에 의해 관리/저장 된다.
 
+``` log
+$ cleos wallet create
+Creating wallet: default
+Save password to use in the future to unlock this wallet.
+Without password imported keys will not be retrievable.
+"PW5JuBXoXJ8JHiCTXfXcYuJabjF9f9UNNqHJjqDVY7igVffe3pXub"
+```
