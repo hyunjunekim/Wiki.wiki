@@ -12,4 +12,4 @@
 # 3. How to generate tokens with EOS
 * [<정리중>Tutorial Getting Started With Contracts](https://github.com/hyunjunekim/Wiki/wiki/Tutorial-Getting-Started-With-Contracts)
 
-* [트론 기반으로 토큰만들기](https://github.com/hyunjunekim/Wiki/wiki/%ED%8A%B8%EB%A1%A0%EA%B8%B0%EB%B0%98-%ED%86%A0%ED%81%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0)
+* [EOS 기반으로 토큰만들기](https://github.com/hyunjunekim/Wiki/wiki/EOS%EA%B8%B0%EB%B0%98-%ED%86%A0%ED%81%B0-%EB%A7%8C%EB%93%A4%EA%B8%B0)
