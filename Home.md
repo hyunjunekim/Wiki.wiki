@@ -8,3 +8,5 @@
 * [How to run EOS](https://github.com/hyunjunekim/Wiki/wiki/How-to-run-EOS-which-is-about-a-blockchain-infrastructure)
 * [Simple Block chain 구조](https://github.com/hyunjunekim/Wiki/wiki/Simple-Block-chain%EC%97%90-%EB%8C%80%ED%95%9C-%EC%A0%95%EB%A6%AC)
 * [Block chain 이해하기 좋은 블로그 글](https://m.blog.naver.com/PostView.nhn?blogId=samsjang&logNo=221150499366&proxyReferer=&proxyReferer=)
+
+# 3. How to generate tokens with EOS
